@@ -1,0 +1,28 @@
+{
+    "manifest_version": 3,
+    "name": "MindVault: Proactive AI Memory",
+    "version": "1.0.0",
+    "description": "Long-term memory and spaced repetition vocabulary assistant.",
+    "permissions": [
+        "storage",
+        "alarms",
+        "notifications"
+    ],
+    "host_permissions": [
+        "http://localhost:8080/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "action": {
+        "default_popup": "popup/popup.html",
+        "default_icon": {
+            "16": "icons/icon16.png"
+        }
+    },
+    "icons": {
+        "16": "icons/icon16.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    }
+}

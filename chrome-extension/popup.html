@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="tabs">
+            <button id="tab-ask" class="active">Ask AI</button>
+            <button id="tab-vocab">Vocab</button>
+            <button id="tab-settings">Settings</button>
+        </div>
+
+        <div id="view-ask" class="view active">
+            <textarea id="prompt-input" placeholder="Ask a question or enter custom prompt..."></textarea>
+
+            <div class="options">
+                <label><input type="checkbox" id="use-memory" checked> Use Memory</label>
+                <label><input type="checkbox" id="is-custom"> Custom System Prompt</label>
+            </div>
+
+            <button id="btn-send">Send</button>
+            <div id="response-area" class="output"></div>
+        </div>
+
+        <div id="view-vocab" class="view">
+            <h3>Due for Review: <span id="due-count">0</span></h3>
+            <button id="btn-trigger-review">Start Review Session</button>
+            <div id="vocab-card" class="card hidden">
+            </div>
+        </div>
+
+        <div id="view-settings" class="view">
+            <label>Check Interval (min):</label>
+            <input type="number" id="interval" value="60">
+            <button id="btn-save-settings">Save</button>
+        </div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+
+</html>

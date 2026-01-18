@@ -1,0 +1,34 @@
+// Setup alarm on install
+chrome.runtime.onInstalled.addListener(() => {
+  chrome.alarms.create("check_schedule",
+    { periodInMinutes: 60
+    });
+});
+
+// Alarm Listener
+chrome.alarms.onAlarm.addListener(async (alarm) => {
+  if (alarm.name === "check_schedule") {
+    await checkBackendForTasks();
+    }
+});
+
+async function checkBackendForTasks() {
+  try {
+        // API endpoint: GET /next-task
+    const response = await fetch("http://localhost:8080/next-task");
+    const data = await response.json();
+
+    if (data.has_task) {
+            // Trigger Notification
+      chrome.notifications.create({
+        type: "basic",
+        iconUrl: "icons/icon128.png",
+        title: data.task_type === "vocab" ? "Vocabulary Review": "Insight Available",
+        message: data.summary,
+        priority: 2
+            });
+        }
+    } catch (err) {
+    console.error("Backend unreachable", err);
+    }
+}
